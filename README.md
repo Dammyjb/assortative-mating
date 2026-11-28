@@ -21,6 +21,8 @@
 
 Sorting beyond chance rose from 1960 to 2000, then fell back by 2023 to about its 1960 level. What changed is where the matching happens. In 1960 it was mostly couples without a high school diploma marrying each other. In 2023 it is mostly college graduates marrying each other. Among couples with different education levels, the gap also flipped. In 1960 the husband was slightly more often the more educated spouse (22% of couples vs. 21%). In 2023 the wife is, by a wide margin (27% vs. 16%).
 
+![Husband × wife education, 1960 vs. 2023](output/educ_heatmap_1960_2023.png)
+
 ![Education matching vs. random pairing](output/Matching_on_Educ.png)
 
 ### 2. Who marries whom went from lowering income inequality to raising it
@@ -33,6 +35,8 @@ Sorting beyond chance rose from 1960 to 2000, then fell back by 2023 to about it
 | 2023 | 0.405 | 0.387 | +0.019 (less equal) |
 
 In 1960 and 1980, wives of lower-earning men were more likely to work, which helped poorer households catch up. By 2000 and 2023, high earners increasingly marry other high earners, stacking two large incomes in one household. The marriage effect is real but **small**: +0.019 against a total Gini increase of about 0.09 since 1980.
+
+![Real minus random-pairing Gini by year](output/gini_diff_bar.png)
 
 ![Gini index: actual vs. random pairing](output/real_gini_vs_random.png)
 
