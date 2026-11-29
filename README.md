@@ -48,7 +48,7 @@ In 1960 and 1980, wives of lower-earning men were more likely to work, which hel
 2. **Sample:** opposite-sex couples (same-sex couples are about 0.2% and appear only in recent years), both spouses 25–54, so most have finished school and haven't retired.
 3. **Education:** grouped into four levels: less than high school, high school, some college, and college or more.
 4. **Counterfactual "random marriage" market:** randomly reshuffled wives across husbands within each year, keeping each year's education and income distributions fixed. Comparing real couples to shuffled couples separates true sorting from the fact that some groups are simply large.
-5. **Permutation tests:** repeated the shuffle 100 times (education) and 200 times (income). In every year, the real value falls outside the full range of shuffled values.
+5. **Permutation tests:** repeated the shuffle 200 times per year for both education and income. In every year, the real value falls outside the full range of shuffled values.
 6. **Inequality:** computed a weighted Gini index of household income (husband + wife). Negative incomes from business losses were bottom-coded to zero, the standard treatment for Gini calculations.
 
 **Limitations:** the permutation tests capture randomness from the shuffle only, not sampling uncertainty in the survey. Incomes are in nominal dollars, which does not affect the Gini because the Gini only compares incomes within the same year. Results describe patterns, not causal effects.
@@ -64,6 +64,8 @@ In 1960 and 1980, wives of lower-earning men were more likely to work, which hel
 The raw data is not included: IPUMS terms do not allow redistribution. A free extract with the variables in `DATA_DICTIONARY.md` can be requested at [usa.ipums.org](https://usa.ipums.org).
 
 **Tools:** Python (pandas, NumPy, matplotlib) · Jupyter
+
+**Interpretation:** the 1960–1980 pattern fits Gary Becker's theory of marriage and household specialization, where one spouse focuses on market work and the other on home production. The shift after 1980 is consistent with more dual-earner couples at the top of the education ladder.
 
 **Inspired by:** Greenwood, Guner, Kocharkov & Santos (2014), "Marry Your Like: Assortative Mating and Income Inequality," *American Economic Review*.
 
