@@ -4,7 +4,7 @@
 
 **Data:** IPUMS USA Census microdata (1960, 1980, 2000) and the 2023 American Community Survey. Spouses are linked within each household, giving **365,659 opposite-sex married couples** with both spouses aged 25–54. All estimates use survey weights.
 
-*Status: in progress (Data Science guided self-learning project, Baylor University, Fall 2026).*
+*Status: complete (Data Science guided self-learning project, Baylor University, Fall 2026).*
 
 ---
 
@@ -27,14 +27,14 @@ Sorting beyond chance rose from 1960 to 2000, then fell back by 2023 to about it
 
 ### 2. Who marries whom went from lowering income inequality to raising it
 
-| Year | Gini, actual couples | Gini, random pairing | Effect of real pairing |
+| Year | Gini, actual couples | Gini, random pairing (average of 200 shuffles) | Effect of real pairing |
 |---|---|---|---|
-| 1960 | 0.314 | 0.319 | −0.005 (more equal) |
+| 1960 | 0.314 | 0.319 | −0.004 (more equal) |
 | 1980 | 0.299 | 0.304 | −0.005 (more equal) |
 | 2000 | 0.385 | 0.376 | +0.010 (less equal) |
-| 2023 | 0.405 | 0.387 | +0.019 (less equal) |
+| 2023 | 0.405 | 0.387 | +0.018 (less equal) |
 
-In 1960 and 1980, wives of lower-earning men were more likely to work, which helped poorer households catch up. By 2000 and 2023, high earners increasingly marry other high earners, stacking two large incomes in one household. The marriage effect is real but **small**: +0.019 against a total Gini increase of about 0.09 since 1980.
+In 1960 and 1980, wives of lower-earning men were more likely to work, which helped poorer households catch up. By 2000 and 2023, high earners increasingly marry other high earners, stacking two large incomes in one household. The marriage effect is real but **small**: +0.018 against a total Gini increase of about 0.09 since 1960.
 
 ![Real minus random-pairing Gini by year](output/gini_diff_bar.png)
 
@@ -53,15 +53,35 @@ In 1960 and 1980, wives of lower-earning men were more likely to work, which hel
 
 **Limitations:** the permutation tests capture randomness from the shuffle only, not sampling uncertainty in the survey. Incomes are in nominal dollars, which does not affect the Gini because the Gini only compares incomes within the same year. Results describe patterns, not causal effects.
 
-## Repository
+## Files
 
 | File | Contents |
 |---|---|
 | `marriage_analysis.ipynb` | Full analysis: cleaning, education tables, shuffles, Gini index |
-| `output/` | Charts |
+| `marriage_analysis.html` | The same notebook with all outputs, viewable in any web browser (no Python needed) |
+| `data/marriage_sample.csv` | Not on GitHub (IPUMS terms). The data used in the notebook: a random 10% of households from my IPUMS extract (1.3M rows, both spouses of every couple kept) |
+| `output/` | Charts saved by the notebook |
 | `DATA_DICTIONARY.md` | IPUMS variables and codes used |
 
-The raw data is not included: IPUMS terms do not allow redistribution. A free extract with the variables in `DATA_DICTIONARY.md` can be requested at [usa.ipums.org](https://usa.ipums.org).
+## How to run the notebook
+
+The notebook reads `data/marriage_sample.csv`. That file was included with my class submission but is not on GitHub (see the note on the data below). With the file in place, the only change needed is the file path in the first code cell, which points to the folder on my computer:
+
+```python
+data = pd.read_csv("/Users/ayode/Documents/assortative-mating/data/marriage_sample.csv")
+```
+
+Change that path to wherever `marriage_sample.csv` is saved on your computer. If the notebook is opened from inside this project folder, the short path works:
+
+```python
+data = pd.read_csv("data/marriage_sample.csv")
+```
+
+Chart paths (`output/...png`) are already relative to the project folder, so they don't need to change. Then run **Restart and Run All**. The two permutation tests (200 shuffles per year) take a few minutes.
+
+**Packages:** pandas, NumPy, matplotlib, Jupyter.
+
+**Note on the data:** IPUMS terms do not allow public redistribution, so the data is not posted here. It was shared only with my instructor for grading. A free extract with the variables in `DATA_DICTIONARY.md` can be requested at [usa.ipums.org](https://usa.ipums.org).
 
 **Tools:** Python (pandas, NumPy, matplotlib) · Jupyter
 
